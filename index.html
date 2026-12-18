@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftCart | Shop Everything You Love</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="navbar">
+            <a href="#" class="logo">
+                Swift<span>Cart</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#categories">Categories</a>
+                <a href="#products">Products</a>
+                <a href="#about">About</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="search-btn" aria-label="Search">
+                    🔍
+                </button>
+                <div class="search-box">
+                    <input type="text"
+                           id="search-input"
+                           placeholder="Search products...">
+                </div>
+                <button class="cart-btn" aria-label="Shopping Cart">
+                    🛒
+                    <span class="cart-count">0</span>
+                </button>
+                <div class="cart-panel">
+                    <div class="cart-header">
+                        <h2>Your Cart</h2>
+                        <button class="close-cart">&times;</button>
+                    </div>
+                    <div class="cart-items">
+                        <!----Cart items will appear here------>
+                    </div>
+                    <div class="cart-footer">
+                        <div class="cart-total">
+                            <span>Total</span>
+                            <strong>#0</strong>
+                        </div>
+                        <button class="checkout-btn">Checkout</button>
+                    </div>
+                </div>
+                <button class="menu-btn" aria-label="Open Menu">
+                    ☰
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!----------CHECKOUT----------->
+    <section class="checkout-section" id="checkout">
+         <div class="checkout-container">
+        <div class="checkout-header">
+            <h2>Checkout</h2>
+            <button class="close-checkout">&times;</button>
+        </div>
+        <div class="checkout-content">
+
+            <!-- CUSTOMER INFORMATION -->
+            <div class="checkout-form">
+                <h3>Customer Information</h3>
+                <label for="checkout-name">Full Name</label>
+                <input
+                    type="text"
+                    id="checkout-name"
+                    placeholder="Enter your full name" >
+                <label for="checkout-phone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="checkout-phone"
+                    placeholder="Enter your phone number">
+                <label for="checkout-email">Email Address</label>
+                <input
+                    type="email"
+                    id="checkout-email"
+                    placeholder="Enter your email address" >
+                <h3>Delivery Information</h3>
+                <label for="checkout-address">Delivery Address</label>
+                <textarea
+                    id="checkout-address"
+                    placeholder="Enter your delivery address"
+                ></textarea>
+                <label for="checkout-city">City</label>
+                <input
+                    type="text"
+                    id="checkout-city"
+                    placeholder="Enter your city" >
+                    
+      <label for="checkout-state">State</label>
+      <select id="checkout-state">
+            <option value="">Select your state</option>
+            <option value="lagos">Lagos</option>
+            <option value="ogun">Ogun</option>
+            <option value="oyo">Oyo</option>
+            <option value="osun">Osun</option>
+            <option value="ondo">Ondo</option>
+            <option value="ekiti">Ekiti</option>
+            <option value="abuja">FCT Abuja</option>
+            <option value="rivers">Rivers</option>
+            <option value="delta">Delta</option>
+            <option value="other">Other State</option>
+        </select>
+        
+        <div class="payment-method">
+            <h3>Payment Method</h3>
+            <label class="payment-option">
+                <input type="radio" name="payment-method" value="online" checked>
+                <span>Pay Online</span>
+            </label>
+            <label class="payment-option">
+                <input type="radio" name="payment-method" value="cod">
+                <span>Pay on Delivery</span>
+            </label>
+        </div>
+            </div>
+            <!-- ORDER SUMMARY -->
+            <div class="checkout-summary">
+                <h3>Order Summary</h3>
+                <div class="checkout-items">
+                    <!-- Items will appear here -->
+                </div>
+         <div class="checkout-breakdown">
+              <div class="checkout-row">
+              <span>Subtotal</span>
+              <strong id="checkout-subtotal">₦0</strong>
+         </div>
+         <div class="checkout-row">
+              <span>Delivery</span>
+              <strong id="checkout-delivery">₦5,000</strong>
+         </div>
+         <div class="checkout-row checkout-final-total">
+              <span>Total</span>
+              <strong id="checkout-total">₦0</strong>
+         </div>
+         </div>
+                <button class="place-order-btn">
+                    Place Order
+                </button>
+            </div>
+        </div>
+        </div>
+        <!----------ORDER CONFIRMATION-------->
+        <div class="order-confirmation" id="order-confirmation">
+            <div class="confirmation-box">
+                <div class="confirmation-icon">✓</div>
+                <h2>Order Confirmed!</h2>
+                <p>Thank you for your order.</p>
+                <div class="confirmation-details">
+                    <div>
+                        <span>Order Number</span>
+                        <strong id="confirmation-order-number">—</strong>
+                    </div>
+                    <div>
+                        <span>Payment Method</span>
+                        <strong id="confirmation-payment">—</strong>
+                    </div>
+                    <div>
+                        <span>Delivery</span>
+                        <strong id="confirmation-location">—</strong>
+                    </div>
+                    <div>
+                        <span>Total</span>
+                        <strong id="confirmation-total">₦0</strong>
+                    </div>
+                </div>
+                <button class="continue-shopping-btn" id="continue-shopping-btn">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!----ORDER/ADMIN------>
+    <section class="orders-section" id="orders-section" style="display: none;">
+        <div class="orders-container">
+            <div class="orders header">
+                <h2>SwiftCart Orders</h2>
+                <span id="orders-count">0 Orders</span>
+            </div>
+            <div class="orders-list" id="orders-list">
+                <!----orders will appear here------>
+            </div>
+        </div>
+    </section>
+
+    <!-- HERO -->
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="hero-label">
+                    EVERYTHING YOU NEED
+                </p>
+                <h1>
+                    Shop Smart.<br>
+                    <span>Live Better.</span>
+                </h1>
+                <p class="hero-text">
+                    Discover fashion, shoes, beauty products,
+                    perfumes and delicious food—all in one place.
+                </p>
+                <a href="#products" class="hero-btn">
+                    Shop Now
+                </a>
+            </div>
+        </section>
+
+
+        <!-- CATEGORIES -->
+        <section class="categories" id="categories">
+            <div class="section-heading">
+                <p>Explore</p>
+                <h2>Shop by Category</h2>
+            </div>
+
+            <div class="category-grid">
+                <a href="#" class="category-card">
+                    <div class="category-icon">👟</div>
+                    <h3>Shoes</h3>
+                    <p>Step into something new.</p>
+                </a>
+
+                <a href="#" class="category-card">
+                    <div class="category-icon">👗</div>
+                    <h3>Fashion</h3>
+                    <p>Find your perfect style.</p>
+                </a>
+
+                <a href="#" class="category-card">
+                    <div class="category-icon">💄</div>
+                    <h3>Beauty</h3>
+                    <p>Look and feel your best.</p>
+                </a>
+
+                <a href="#" class="category-card">
+                    <div class="category-icon">🌸</div>
+                    <h3>Perfumes</h3>
+                    <p>Find your signature scent.</p>
+                </a>
+                <a href="#" class="category-card">
+                    <div class="category-icon">🍔</div>
+                    <h3>Food</h3>
+                    <p>Good food, delivered.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- PRODUCTS -->
+        <section class="products" id="products">
+            <div class="section-heading">
+                <p>Discover</p>
+                <h2>Featured Products</h2>
+            </div>
+            <div class="product-grid">
+
+                <!-----Products will be added with JavaScript---->
+
+            </div>
+        </section>
+
+        <!-------ABOUT-------->
+        <section class="about" id="about">
+            <div class="section-heading">
+                <p>About SwiftCart</p>
+                <h2>Everything in One Place.</h2>
+            </div>
+            <p class="about-text">
+                SwiftCart is a modern marketplace designed to make
+                shopping simple, convenient and enjoyable. From
+                fashion and beauty to food and everyday essentials,
+                everything you need is just a few clicks away.
+            </p>
+        </section>
+
+    </main>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>
+            © 2026 SwiftCart. All rights reserved.
+        </p>
+    </footer>
+
+
+    <!-------JAVASCRIPT------->
+    <script src="script.js"></script>
+</body>
+</html>
