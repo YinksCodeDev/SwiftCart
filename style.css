@@ -55,7 +55,6 @@ img {
     z-index: 1000;
     background: rgba(255, 255, 255, 0.95);
     border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(10px);
 }
 
 .navbar {
@@ -329,7 +328,7 @@ img {
         height: 68px;
     }
     .nav-links {
-        position: absolute;
+        position: fixed;
         top: 68px;
         left: 0;
         right: 0;
@@ -340,6 +339,9 @@ img {
         padding: 10px;
         background: var(--white);
         border-bottom: 1px solid var(--border);
+        z-index: 1000;
+        max-height: calc(1oovh - 68px);
+        overflow-y: auto;
     }
     .nav-links.active {
         display: flex;
